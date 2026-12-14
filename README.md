@@ -58,7 +58,7 @@ Run the client game tests, which start Minecraft and check the settings screen a
 ./gradlew runClientGameTest
 ```
 
-The game tests need a display. On a headless Linux machine, run them under Xvfb. Xvfb offers no sRGB-capable OpenGL visuals, so install Mesa's Vulkan driver (`mesa-vulkan-drivers` on Ubuntu) for the game to fall back to:
+The game tests need a display. On a headless Linux machine, run them under Xvfb. Xvfb offers no sRGB-capable OpenGL visuals, so install Mesa's Vulkan driver (`mesa-vulkan-drivers` on Ubuntu) for the game to render with. It runs on the CPU, and the test run allows such devices:
 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
@@ -71,6 +71,8 @@ By default, the development client and the tests run without OneConfig. Add `-Po
 ```bash
 ./gradlew runClientGameTest -PoneConfigRuntime=true
 ```
+
+OneConfig publishes a build for each Minecraft version, sometimes days after the game. Until it has one for the version this mod targets, its ids in `gradle.properties` are empty and `-PoneConfigRuntime=true` stops with a message.
 
 ## License
 

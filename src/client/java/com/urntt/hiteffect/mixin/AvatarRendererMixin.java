@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
 	@ModifyExpressionValue(
-			method = "renderHand",
+			method = "submitHand",
 			at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/texture/OverlayTexture;NO_OVERLAY:I"))
 	private int hiteffect$flashArm(final int overlayCoords) {
 		return HurtFlash.firstPersonArmOverlay(overlayCoords);

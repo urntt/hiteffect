@@ -14,7 +14,7 @@
 		"FoxHeldItemLayerMixin",
 		"ItemInHandLayerMixin",
 		"MultiPlayerGameModeMixin",
-		"OverlayTextureAccessor",
+		"OverlayTextureMixin",
 		"PandaHoldsItemLayerMixin",
 		"PlayerItemInHandLayerMixin",
 		"RenderSetupAccessor",

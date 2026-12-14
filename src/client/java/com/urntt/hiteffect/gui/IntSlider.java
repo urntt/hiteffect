@@ -4,7 +4,6 @@ import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * A slider over a closed integer range that reports every change, and whose value can also be set from code without
@@ -49,6 +48,6 @@ public final class IntSlider extends AbstractSliderButton {
 	}
 
 	private static double toSliderValue(final int min, final int max, final int value) {
-		return (Mth.clamp(value, min, max) - min) / (double) (max - min);
+		return (Math.clamp(value, min, max) - min) / (double) (max - min);
 	}
 }

@@ -325,8 +325,12 @@ public final class EffectsGameTest implements FabricClientGameTest {
 		return null;
 	}
 
+	/**
+	 * The hurt color last written to the overlay texture. The GPU texture cannot be read back; the screenshot checks
+	 * prove that the written color is what entities flash with.
+	 */
 	private static int overlayArgb(final ClientGameTestContext context) {
-		return context.computeOnClient(HurtOverlayColor::currentArgb);
+		return context.computeOnClient(client -> HurtOverlayColor.currentArgb());
 	}
 
 	/** The given share of the screenshot's pixels. */

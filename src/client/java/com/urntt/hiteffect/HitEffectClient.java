@@ -6,7 +6,6 @@ import com.urntt.hiteffect.config.HitEffectConfig;
 import com.urntt.hiteffect.effect.HitParticles;
 import com.urntt.hiteffect.effect.HurtOverlayColor;
 import com.urntt.hiteffect.gui.HitEffectConfigScreen;
-import com.urntt.hiteffect.render.HitEffectRenderTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -22,7 +21,6 @@ public final class HitEffectClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		config = HitEffectConfig.load(HitEffectConfig.defaultPath());
-		HitEffectRenderTypes.registerPipelines();
 
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "general"));
 		KeyMapping openConfigKey = KeyMappingHelper.registerKeyMapping(

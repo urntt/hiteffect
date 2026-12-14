@@ -36,7 +36,7 @@ public final class HurtColors {
 	 * {@code mix(overlay.rgb, color.rgb, overlay.a)}, so the alpha is the share of the original color that remains.
 	 */
 	public static int overlayArgb(final int rgb, final int strength) {
-		int clamped = Mth.clamp(strength, MIN_STRENGTH, MAX_STRENGTH);
+		int clamped = Math.clamp(strength, MIN_STRENGTH, MAX_STRENGTH);
 		int alpha = 255 - Math.round(clamped * 255 / (float) MAX_STRENGTH);
 		return alpha << 24 | rgb & RGB_MASK;
 	}

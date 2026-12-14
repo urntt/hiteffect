@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.util.Mth;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -108,7 +107,7 @@ public final class HitEffectConfig implements EffectSettings {
 	}
 
 	public void setHurtStrength(final int hurtStrength) {
-		this.settings.hurtStrength = Mth.clamp(hurtStrength, HurtColors.MIN_STRENGTH, HurtColors.MAX_STRENGTH);
+		this.settings.hurtStrength = Math.clamp(hurtStrength, HurtColors.MIN_STRENGTH, HurtColors.MAX_STRENGTH);
 		this.save();
 	}
 
@@ -187,7 +186,7 @@ public final class HitEffectConfig implements EffectSettings {
 			}
 			this.flash = flash;
 			this.hurtColor &= 0xFFFFFF;
-			this.hurtStrength = Mth.clamp(this.hurtStrength, HurtColors.MIN_STRENGTH, HurtColors.MAX_STRENGTH);
+			this.hurtStrength = Math.clamp(this.hurtStrength, HurtColors.MIN_STRENGTH, HurtColors.MAX_STRENGTH);
 			return this;
 		}
 	}

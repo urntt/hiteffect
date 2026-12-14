@@ -26,7 +26,7 @@ public final class ColorSwatchWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
 		drawSwatch(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), this.rgb.getAsInt(), this.active, false);
 	}
 

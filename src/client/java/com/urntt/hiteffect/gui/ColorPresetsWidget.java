@@ -28,8 +28,8 @@ public final class ColorPresetsWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-		int hovered = this.isHovered() && this.active ? this.indexAt(mouseX) : -1;
+	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
+		int hovered = this.isHovered() && this.active ? this.indexAt(graphics.mouseX()) : -1;
 		for (int i = 0; i < this.colors.length; i++) {
 			ColorSwatchWidget.drawSwatch(
 					graphics, this.swatchX(i), this.getY(), this.swatchWidth(), this.getHeight(), this.colors[i], this.active, i == hovered);
